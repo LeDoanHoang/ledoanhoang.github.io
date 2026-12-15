@@ -340,7 +340,7 @@
 }
 
 .news-list .news-date {
-  flex: 0 0 56px;
+  flex: 0 0 88px;
   font-weight: 700;
   color: #149ddd;
   white-space: nowrap;
@@ -359,6 +359,40 @@
   margin-top: 10px;
   border: 1px solid #e3e9f2;
   border-radius: 8px;
+}
+
+/* Photos under a news item: 1–3 per row, same height, click to enlarge */
+.news-list .news-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  max-width: 880px;
+  margin-top: 12px;
+}
+
+.news-list .news-photos a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #e3e9f2;
+  border-radius: 8px;
+}
+
+.news-list .news-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+/* A photo that must not be cropped (e.g. a tall group photo): add class="is-full" */
+.news-list .news-photos img.is-full {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+.news-list .news-photos a:hover img {
+  transform: scale(1.04);
 }
 
 @media (max-width: 575px) {
