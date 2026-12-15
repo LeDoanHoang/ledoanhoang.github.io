@@ -689,9 +689,22 @@
 }
 
 .funding-item .funding-years {
-  flex: 0 0 96px;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  min-width: 118px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #e8f5fc;
+  color: #0b6fa0;
+  font-size: 14px;
   font-weight: 700;
-  color: #173b6c;
+  text-align: center;
+  white-space: nowrap; /* the year range always stays on one line */
+}
+
+.funding-item.is-completed .funding-years {
+  background: #eef1f5;
+  color: #5a6880;
 }
 
 .funding-item .funding-title {
@@ -715,7 +728,7 @@
   }
 
   .funding-item .funding-years {
-    flex-basis: auto;
+    min-width: 0;
   }
 }
 
@@ -796,6 +809,64 @@
 
 .publication .tab-pane.pub-open .pub-extra {
   display: block;
+}
+
+/* Award badge shown at the end of an entry, e.g.
+   <span class="pub-award"><i class="bi bi-trophy-fill"></i>Best Paper Award</span>
+   Add class="has-award" to the <p> to highlight the whole entry. */
+.publication .pub-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 2px 2px 4px;
+  padding: 1px 10px;
+  border: 1px solid #f0d58a;
+  border-radius: 12px;
+  background: #fff7dc;
+  color: #8a6100;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.6;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.publication .pub-award i {
+  color: #d99a00;
+}
+
+.publication .tab-pane > p.has-award {
+  background: linear-gradient(90deg, #fffaf0 0%, #ffffff 70%);
+  box-shadow: inset 3px 0 0 #e8b931;
+}
+
+/* Legend for * and ** marks (Journal tab) */
+.publication .pub-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0 0 6px;
+  padding: 9px 14px;
+  border: 1px solid #e3e9f2;
+  border-radius: 8px;
+  background: #f7f9fc;
+  color: #40536e;
+  font-size: 14px;
+}
+
+.publication .pub-legend .pub-mark {
+  margin-right: 6px;
+}
+
+.publication .pub-mark {
+  color: #c9443a;
+  font-weight: 700;
+}
+
+sup.pub-mark {
+  margin-left: 1px;
+  font-size: 0.75em;
 }
 
 .pub-toggle {
@@ -888,4 +959,133 @@
 
 .services .tab-pane a {
   color: #0b6fa0;
+}
+
+/*--------------------------------------------------------------
+# Awards — grouped cards (Paper & Research / Honors / Grants)
+--------------------------------------------------------------*/
+.award-group {
+  height: 100%;
+  padding: 18px 20px 8px;
+  background: #fff;
+  border: 1px solid #e3e9f2;
+  border-top: 4px solid #149ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(23, 59, 108, 0.06);
+}
+
+.award-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #173b6c;
+}
+
+.award-group h3 i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 16px;
+}
+
+.honor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.award-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf1f6;
+  line-height: 1.45;
+}
+
+.award-item:last-child {
+  border-bottom: 0;
+}
+
+.award-item .award-year {
+  flex: 0 0 auto;
+  min-width: 104px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.award-item strong {
+  display: block;
+  font-size: 15.5px;
+  color: #173b6c;
+}
+
+.award-item .award-org {
+  display: block;
+  font-size: 14px;
+  color: #5a6880;
+}
+
+.award-item .award-org a {
+  color: #0b6fa0;
+}
+
+/* Paper awards: two columns on wide screens */
+@media (min-width: 992px) {
+  .award-group.is-gold .honor-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+
+  .award-group.is-gold .award-item:nth-last-child(2):nth-child(odd) {
+    border-bottom: 0;
+  }
+}
+
+.award-group.is-gold { border-top-color: #e8b931; }
+.award-group.is-gold h3 i { background: #fff3cf; color: #c98a00; }
+.award-group.is-gold .award-year { background: #fff3cf; color: #8a6100; }
+
+.award-group.is-blue { border-top-color: #149ddd; }
+.award-group.is-blue h3 i { background: #e8f5fc; color: #149ddd; }
+.award-group.is-blue .award-year { background: #e8f5fc; color: #0b6fa0; }
+
+.award-group.is-green { border-top-color: #2f9e63; }
+.award-group.is-green h3 i { background: #e3f5eb; color: #2f9e63; }
+.award-group.is-green .award-year { background: #e3f5eb; color: #23794b; }
+
+.award-gallery-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 36px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #173b6c;
+}
+
+.award-gallery-title i {
+  color: #149ddd;
+}
+
+@media (max-width: 575px) {
+  .award-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .award-item .award-year {
+    min-width: 0;
+  }
 }
